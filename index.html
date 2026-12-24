@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calibre 56 pocket watch</title>
+<meta name="claude:search" content="A scroll-driven 3D product site for a fictional skeleton pocket watch that really runs in the browser. Scroll to take it apart, follow the gear train, slow down the escapement and change its finishes, or play a 35-second film with a generated soundtrack. Dark warm grey, porcelain and ruby. Also: watch movement explainer, WebGL showcase, exploded view, mechanical watch animation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#262422;--bone:#e8e5df;--ruby:#6b0d20;--ink:#23211f;--paper:#f3f0ea}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--paper);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;touch-action:pan-y}
+h1,h2,p{margin:0}
+h1,h2{font-weight:480;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(28px,4.3vw,60px)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#view.held{cursor:grabbing}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:14px max(4vw,16px);transition:color .3s;pointer-events:none}
+header>*{pointer-events:auto}
+header b{font-weight:560;font-stretch:115%;margin-right:auto}
+header button,header a{display:inline-flex;align-items:center;border:0;background:none;color:inherit;text-decoration:none;min-height:44px;padding:0 12px;border-radius:22px;font-size:15px}
+header button:hover,header a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.dark{color:var(--ink)}
+section{position:relative;pointer-events:none}
+section .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:76px max(4vw,16px) 40px}
+section .pin>div{width:min(38vw,470px)}
+section p{margin-top:18px;max-width:42ch}
+section button,section label,section input,section a{pointer-events:auto}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:28px;border:0;border-radius:30px;background:var(--paper);color:var(--ink);min-height:54px;padding:0 26px 0 22px;font-weight:560}
+.cta:hover{background:#fff}.cta svg{width:14px;height:16px;fill:var(--ruby)}
+#hero{height:150vh}#hero h1{font-size:clamp(44px,7.4vw,112px);letter-spacing:-.04em;line-height:.94}
+@media(max-width:600px),(max-aspect-ratio:11/10){section .pin{justify-content:flex-end;padding-bottom:max(26px,3.4vh)}section .pin>div{width:auto;max-width:560px}section p{margin-top:12px;font-size:16px}.cta{margin-top:18px}}
+</style>
+<canvas id="view" aria-label="A skeleton pocket watch in 3D, running at the current time. Drag to turn it."></canvas>
+<header id="bar"><b>Calibre 56</b><button id="sound" aria-pressed="false">Sound off</button><button id="film1">Film</button><a href="https://github.com/r1tvic/calibre-56" target="_blank" rel="noopener">Code</a></header>
+<main id="story">
+<section id="hero" data-bg="#262422"><div class="pin"><div>
+<h1>A watch that really runs</h1>
+<p>Sixteen jewels, 118 parts and your local time. Nothing here is a video or a model file. Drag to turn it, scroll to take it apart.</p>
+<button class="cta" id="film2"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg>Play the film, 35 seconds</button>
+</div></div></section>
+
+<style>
+#apart{height:330vh}#apart .pin{justify-content:flex-start;padding-top:12vh}#apart .pin>div{width:auto}#apart h2{white-space:nowrap}#apart p{position:absolute;left:max(4vw,16px);bottom:22px}
+#tags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;font-size:14px;line-height:1.25}
+#tags div{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform}
+#tags i{position:absolute;background:currentColor;opacity:.55}
+#tags span{position:absolute;display:block}
+#tags small{display:block;font-size:13px;opacity:.78}
+@media(max-width:600px),(max-aspect-ratio:11/10){#apart .pin{padding-top:72px}#apart h2{white-space:normal;font-size:clamp(26px,5vw,40px)}#apart p{display:none}#tags{font-size:13px}}
+</style>
+<section id="apart" class="dark" data-bg="#e8e5df"><div class="pin"><div>
+<h2>Thirteen layers, one axis</h2>
+<p>Each part sits where it would in a real movement, so it all comes apart in the order a watchmaker would lift it.</p>
+</div></div></section>
+
+<section id="train" data-bg="#262422"><div class="pin"><div>
+<h2>Seven hours a turn becomes six seconds</h2>
+<p>The barrel barely moves. Four meshes later the escape wheel turns 4,200 times faster. The tooth counts are real, so the hands need no clock of their own: they are geared to it.</p>
+</div></div></section>
+
+<style>
+@media(min-width:601px) and (min-aspect-ratio:11/10){#train .pin>div{width:min(31vw,420px)}}
+#train{height:260vh}#beat{height:260vh}#beat .pin>div{width:min(32vw,420px)}@media(max-width:600px),(max-aspect-ratio:11/10){#beat .pin>div{width:auto}}#finish{height:230vh}
+#beat output{display:block;font-size:clamp(28px,3vw,42px);font-stretch:125%;font-variant-numeric:tabular-nums;margin-top:24px;line-height:1.1}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;max-width:380px;height:44px;background:none;margin:4px 0 0;display:block;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#ffffff8c}
+input[type=range]::-moz-range-track{height:2px;background:#ffffff8c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--paper);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--paper);border:0}
+#beat label{font-size:15px}
+</style>
+<section id="beat" data-bg="#6b0d20"><div class="pin"><div>
+<h2>Watch one tick happen</h2>
+<p>Five times a second a ruby stone lets one tooth go, takes a push from it, and catches the next. The motion comes from solving the contact, including the tiny step backwards before each release.</p>
+<output id="rate" for="slow">50 times slower</output>
+<label for="slow">Drag to change the speed of time</label>
+<input type="range" id="slow" min="0" max="1" step="0.001" value="0.74">
+</div></div></section>
+
+<style>
+fieldset{border:0;margin:0;padding:0}#finish form{margin-top:22px;display:grid;gap:14px}
+legend{padding:0 0 6px;font-size:15px;color:#5d5852}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row label{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 9px;border-radius:22px;background:#d9d5cd;cursor:pointer;font-size:15px}
+.row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.row i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}
+.row label:has(:checked){background:var(--ink);color:var(--paper)}
+.row label:has(:focus-visible){outline:2px solid var(--ruby);outline-offset:2px}
+#flip{justify-self:start;border:1.5px solid var(--ink);background:none;border-radius:22px;min-height:44px;padding:0 20px}
+@media(max-width:1100px),(max-height:700px){#finish .pin>div{width:min(47vw,440px)}#finish form{gap:8px;margin-top:12px}#finish legend{padding-bottom:3px;font-size:14px}.row{gap:6px}.row label{padding:0 11px 0 7px;font-size:14px;gap:7px}.row i{width:22px;height:22px}#finish h2{font-size:30px}}
+#flip:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:600px),(max-aspect-ratio:11/10){#finish form{gap:8px;margin-top:12px}#finish legend{padding-bottom:3px;font-size:14px}.row{gap:6px}.row label{padding:0 12px 0 7px;font-size:14px}.row i{width:22px;height:22px}#finish h2{font-size:28px}#finish .pin>div{width:auto}}
+</style>
+<section id="finish" class="dark" data-bg="#e8e5df"><div class="pin"><div>
+<h2>Choose the metal</h2>
+<form id="opts"></form>
+</div></div></section>
+</main>
+
+<style>
+footer{position:relative;z-index:6;background:#1b1a18;padding:clamp(56px,8vw,120px) max(4vw,16px) 40px}
+footer dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px 40px;margin:48px 0 72px}
+footer dt{font-size:clamp(34px,4vw,54px);font-stretch:125%;font-weight:420;letter-spacing:-.03em;line-height:1}
+footer dd{margin:10px 0 0;color:#cbc5bb;max-width:36ch}
+footer small{font-size:14px;color:#aaa398}footer small a{color:var(--paper);display:inline-block;padding:12px 0;text-underline-offset:3px}
+#cine{position:fixed;inset:0;z-index:9;display:none;color:var(--paper);pointer-events:none}
+#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:7.5vh;background:#000}#cine::before{top:0}#cine::after{bottom:0}
+#cine p{position:absolute;left:50%;bottom:15vh;transform:translateX(-50%);width:94vw;text-align:center;font-size:clamp(30px,5.6vw,92px);line-height:1;letter-spacing:-.03em;font-weight:480;text-wrap:balance}
+#cine p.end{bottom:13vh;font-size:clamp(44px,9vw,150px)}
+@media(min-aspect-ratio:6/5){#cine p.side{left:5vw;bottom:14vh;transform:none;width:33vw;text-align:left;font-size:clamp(28px,4.7vw,84px)}}
+#cine button{position:absolute;z-index:1;right:max(3vw,12px);bottom:calc(3.75vh - 22px);min-height:44px;border:0;background:none;padding:0 12px;pointer-events:auto;font-size:15px}
+.film #cine{display:block}.film #bar,.film #story,.film #tags,.film footer{visibility:hidden}.film{overflow:hidden}
+#wait{position:fixed;z-index:4;left:0;bottom:0;height:3px;width:100%;background:var(--paper);transform-origin:0 0;transform:scaleX(.08);transition:transform .5s,opacity .5s}
+</style>
+<footer>
+<h2>What it is made of</h2>
+<dl>
+<div><dt>0</dt><dd>image, video or 3D files. Every wheel, bridge and screw is built from numbers when the page opens.</dd></div>
+<div><dt>24.000°</dt><dd>is how far the solved escape wheel turns per swing of the balance: exactly one of its 15 teeth.</dd></div>
+<div><dt>18,000</dt><dd>beats an hour. The film’s score is written at 150 beats a minute, so the watch keeps time for the music.</dd></div>
+<div><dt>20,000</dt><dd>escapement positions were tested by computer. In none of them does a tooth pass through a ruby stone.</dd></div>
+</dl>
+<small>Calibre 56 is an invented watch. Designed, modelled, scored and coded by Claude Opus 5.6. <a href="https://github.com/r1tvic/calibre-56" target="_blank" rel="noopener">See the code on GitHub</a></small>
+</footer>
+<div id="tags" aria-hidden="true"></div>
+<div id="cine"><p></p><button id="skip">Close film</button></div>
+<div id="wait"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
