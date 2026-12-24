@@ -48,7 +48,7 @@ $('opts').innerHTML = Object.entries(OPT).map(([g, o]) => `<fieldset><legend>${g
 
 // ---------- start ----------
 let stage, W;
-try { stage = new Stage($('view')); } catch (e) { $('wait').remove(); $('view').remove(); document.querySelector('#hero p').textContent = 'This page draws a running mechanical watch in 3D, which needs WebGL 2. This browser has it switched off, so only the words are here.'; throw e; }
+try { stage = new Stage($('view')); } catch (e) { $('wait').remove(); $('view').remove(); for (const i of ['sound', 'film1', 'film2', 'finish']) $(i).style.display = 'none'; for (const q of document.querySelectorAll('#beat output,#beat label,#beat input')) q.style.display = 'none'; document.querySelector('#hero p').textContent = 'This page draws a running mechanical watch in 3D, which needs WebGL 2. This browser has it switched off, so only the words are here.'; throw e; }
 wait(0.4); await new Promise(r => setTimeout(r, 30));
 W = await buildWatch(); stage.scene.add(W.root); wait(0.85);
 const { M } = W, goal = [];
